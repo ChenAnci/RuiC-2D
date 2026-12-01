@@ -250,6 +250,16 @@ assets/             品牌与赞赏素材
 
 与上游的完整差异见 [`dsh-sidebar-fixes.patch`](dsh-sidebar-fixes.patch)（5 个文件，13 增 7 删）。只想取这几个修补、不要整份代码的话，在上游克隆里 `git apply` 它即可。
 
+### 顺带：`dsh/` 里的侧栏插件
+
+`dsh/` 是一个 DSH（DeepSeek Harness）插件子包，把本仓库的编辑器嵌进 DSH 的右侧栏做成常驻标签页：
+
+```bash
+dsh plugin add github:ChenAnci/RuiC-2D#path:/dsh
+```
+
+它不含任何 RuiC-2D 代码，只是注册一个标签类型 + 一个指向 `http://127.0.0.1:8796` 的 iframe，所以能跟着应用仓库一起走。细节见 [`dsh/README.md`](dsh/README.md)。
+
 ## 开源协议
 
 本项目代码以 **MIT License** 开源，见 [LICENSE](LICENSE)。
