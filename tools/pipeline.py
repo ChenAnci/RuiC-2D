@@ -7,9 +7,14 @@ from PIL import Image, ImageOps
 
 ROOT=Path(__file__).resolve().parents[1]
 PROJECTS=ROOT/'projects'
-def load(p): return json.loads(p.read_text())
+# Windows 默认 cp936：管道与 JSON 都是 UTF-8，显式钉住，否则中文工程名会炸
+try:
+    sys.stdin.reconfigure(encoding='utf-8'); sys.stdout.reconfigure(encoding='utf-8'); sys.stderr.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+def load(p): return json.loads(p.read_text(encoding='utf-8'))
 def save(p,v):
-    temp=p.with_suffix(p.suffix+'.tmp');temp.write_text(json.dumps(v,ensure_ascii=False,indent=2));temp.replace(p)
+    temp=p.with_suffix(p.suffix+'.tmp');temp.write_text(json.dumps(v,ensure_ascii=False,indent=2),encoding='utf-8');temp.replace(p)
 def project(i):
     if not re.fullmatch(r'[A-Za-z0-9_-]{1,90}',i): raise ValueError('工程编号无效')
     return PROJECTS/i

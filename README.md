@@ -7,6 +7,8 @@
 
 > 从一张图，到一个会眨眼、会说话、能上直播的 2D 角色。
 
+> **这是上游 [HRuiCcc/RuiC-2D](https://github.com/HRuiCcc/RuiC-2D) 的 Windows 修补分支，原作者 HRuiCcc，MIT 协议。** 本分支只修了中文工程名的编码崩溃、让导出统一落盘，并加了一个双击启动脚本——详见文末[这个分支改了什么](#这个分支改了什么windows-修补)。
+
 RuiC-2D 是一个**本地运行的 2D 虚拟形象编辑器**。导入一张正面立绘，它会尝试自动完成人像分割、五官分层与可动绑定；你也可以手动补点、改轮廓、加部件。接上配音就能对口型，打开摄像头就能做表情和转头，最后导出可编辑角色包、透明 PNG 或直接接入 OBS。
 
 不需要 PSD，不需要建模，不需要把素材上传到云端。工程、模型推理和导出都在本机完成。
@@ -234,6 +236,19 @@ assets/             品牌与赞赏素材
 
 **可以商用吗？**
 代码是 MIT。示例角色「大肥鱼1号」的立绘、差分和配音由作者保留，二次开发请替换成自己的素材；商用或再分发角色素材请先取得授权。
+
+## 这个分支改了什么（Windows 修补）
+
+本仓库是 [HRuiCcc/RuiC-2D](https://github.com/HRuiCcc/RuiC-2D) 的分支。**原作者是 HRuiCcc，项目以 MIT 协议发布**；上游仓库与上游文档仍是唯一的权威来源，本分支只做下面四处修补，产品形态不变。
+
+| 改动 | 为什么 |
+| --- | --- |
+| `tools/pipeline.py`、`tools/art.py`、`tools/extend-runtime.py` 显式使用 UTF-8 | Windows 默认 cp936，工程名含中文时 `'gbk' codec can't decode byte`，导出与保存直接失败 |
+| 子进程的 `stdin/stdout/stderr` 钉死为 UTF-8 | 否则回传的中文错误信息在管道里变成乱码 |
+| 新增 `POST /api/projects/:id/save-image` | 透明 PNG 快照与坐标网格图原本只走浏览器下载，换个宿主（例如嵌在 DSH 侧栏 iframe 里）就静默丢失；现在由本机服务写进 `exports/` |
+| `启动RuiC-2D.cmd` | 双击启动，首次自动创建 `.venv` 并装依赖 |
+
+与上游的完整差异见 [`dsh-sidebar-fixes.patch`](dsh-sidebar-fixes.patch)（5 个文件，13 增 7 删）。只想取这几个修补、不要整份代码的话，在上游克隆里 `git apply` 它即可。
 
 ## 开源协议
 

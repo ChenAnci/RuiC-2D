@@ -1,7 +1,7 @@
 """Apply additive editor support to the vendored MIT Mesh Avatar runtime."""
 from pathlib import Path
 p=Path(__file__).resolve().parents[1]/'public/vendor/mesh-avatar.js'
-s=p.read_text()
+s=p.read_text(encoding='utf-8')
 if 'YOUXING_EDITOR_EXTENSION' not in s:
     s='// YOUXING_EDITOR_EXTENSION — additive local editor API; upstream © 2026 Yuki Shindo, MIT.\n'+s
     s=s.replace('const names = ["base",','const names = [...(meta.customLayers ?? []).map(c => c.name), "base",',1)
@@ -33,4 +33,4 @@ if 'YOUXING_EDITOR_EXTENSION' not in s:
       getViewport() { R.resize(); return {scale:R.pxScale,offset:[...R.pxOff],width:canvas.width,height:canvas.height}; },
       getLayers() { return R.layers.map(l=>({name:l.name,visible:l.visible})); },
     ''',1)
-    p.write_text(s)
+    p.write_text(s,encoding='utf-8')
